@@ -1,4 +1,4 @@
-## Chrono Installation
+## Installation & Build
 Install Project Chrono version 10 (make sure you also have eigen3)
 
 ```bash
@@ -18,13 +18,4 @@ Add the following CMake options in Release build (replace my paths with windows 
 -DIrrlicht_ROOT=/opt/homebrew
 ```
 
-Make sure you also install Irrlicht somehow, on mac this is done with
-```
-brew install irrlicht
-```
-
-## Demo Installation
-Set DChrono_DIR to chrono install cmake path (again replace path)
-```
--DChrono_DIR=/Users/bfrzn/chrono-install/lib/cmake/Chrono
-```
+Also make sure to run the build script for vsg to vsg-build in root (it's in the gitignore) and make sure to get rid of the version control directory mappings bc they're annoying
