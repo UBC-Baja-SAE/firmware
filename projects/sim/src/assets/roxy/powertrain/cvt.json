@@ -1,0 +1,15 @@
+{
+  "Name": "Baja 3-speed (CVT stand-in)",
+  "Type": "Transmission",
+  "Template": "AutomaticTransmissionSimpleMap",
+
+  "Gear Box": {
+    "Reverse Gear Ratio": -0.357,
+    "Forward Gear Ratios": [ 0.357, 0.556, 0.833 ],
+    "Shift Points Map RPM": [
+      [ 1000, 3400 ],
+      [ 1000, 3400 ],
+      [ 1000, 3400 ]
+    ]
+  }
+}

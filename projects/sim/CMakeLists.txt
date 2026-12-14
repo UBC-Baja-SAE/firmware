@@ -18,6 +18,7 @@ target_link_libraries(sim PRIVATE ${CHRONO_TARGETS})
 target_compile_definitions(sim PRIVATE
         SIM_CHRONO_DATA_DIR="${CHRONO_DATA_DIR}"
         SIM_VEHICLE_DATA_DIR="${CHRONO_VEHICLE_DATA_DIR}"
+        SIM_ASSETS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/assets/"
 )
 
 # Windows slop

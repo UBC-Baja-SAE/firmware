@@ -14,7 +14,7 @@ void InitScene(RigidTerrain& terrain) {
     material->SetFriction(kGroundFriction);
 
     auto patch = terrain.AddPatch(material, CSYSNORM, kGroundSize, kGroundSize);
-    patch->SetTexture(GetVehicleDataFile("terrain/textures/dirt.jpg"), 50, 50);
+    patch->SetTexture(GetVehicleDataFile("world/terrain/dirt.jpg"), 50, 50);
 
     terrain.Initialize();
 }

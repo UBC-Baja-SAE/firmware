@@ -1,0 +1,134 @@
+{
+  "Name": "Roxy rear three-link",
+  "Type": "Suspension",
+  "Template": "ThreeLinkIRS",
+  "Camber Angle (deg)": 0,
+  "Toe Angle (deg)": 0,
+  "Spindle": {
+    "Mass": 1.0,
+    "COM": [
+      -1.75,
+      0.6859,
+      -0.0514
+    ],
+    "Inertia": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "Radius": 0.15,
+    "Width": 0.06
+  },
+  "Trailing Arm": {
+    "Mass": 3.0,
+    "COM": [
+      -1.4337,
+      0.5002,
+      -0.0255
+    ],
+    "Inertia": [
+      0.002,
+      0.02,
+      0.02
+    ],
+    "Radius": 0.02,
+    "Location Chassis": [
+      -1.1176,
+      0.3766,
+      0.0
+    ],
+    "Location Spindle": [
+      -1.7498,
+      0.6238,
+      -0.0511
+    ]
+  },
+  "Upper Link": {
+    "Mass": 1.0,
+    "COM": [
+      -1.858,
+      0.361,
+      0.0741
+    ],
+    "Inertia": [
+      0.002,
+      0.02,
+      0.02
+    ],
+    "Radius": 0.01,
+    "Location Chassis": [
+      -1.8821,
+      0.1114,
+      0.1333
+    ],
+    "Location Arm": [
+      -1.8338,
+      0.6107,
+      0.0149
+    ],
+    "Universal Joint Axis": [
+      1,
+      0,
+      0
+    ]
+  },
+  "Lower Link": {
+    "Mass": 1.0,
+    "COM": [
+      -1.8545,
+      0.3588,
+      -0.0608
+    ],
+    "Inertia": [
+      0.002,
+      0.02,
+      0.02
+    ],
+    "Radius": 0.01,
+    "Location Chassis": [
+      -1.8821,
+      0.1137,
+      0.014
+    ],
+    "Location Arm": [
+      -1.8269,
+      0.6038,
+      -0.1357
+    ],
+    "Universal Joint Axis": [
+      1,
+      0,
+      0
+    ]
+  },
+  "Spring": {
+    "Location Chassis": [
+      -1.3016,
+      0.3947,
+      0.5018
+    ],
+    "Location Arm": [
+      -1.4577,
+      0.4712,
+      0.0092
+    ],
+    "Spring Coefficient": 55000,
+    "Free Length": 0.554
+  },
+  "Shock": {
+    "Location Chassis": [
+      -1.3016,
+      0.3947,
+      0.5018
+    ],
+    "Location Arm": [
+      -1.4577,
+      0.4712,
+      0.0092
+    ],
+    "Damping Coefficient": 3000
+  },
+  "Axle": {
+    "Inertia": 0.4
+  }
+}

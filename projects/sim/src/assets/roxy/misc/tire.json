@@ -1,0 +1,20 @@
+{
+  "Name": "Roxy tire",
+  "Type": "Tire",
+  "Template": "TMeasyTire",
+  "Design": {
+    "Unloaded Radius [m]": 0.2794,
+    "Rim Radius [m]": 0.127,
+    "Width [m]": 0.178,
+    "Mass [kg]": 5.0,
+    "Inertia [kg.m2]": [ 0.12, 0.22, 0.12 ]
+  },
+  "Coefficient of Friction": 0.8,
+  "Rolling Resistance Coefficient": 0.03,
+  "Vehicle Type": "Passenger",
+  "Load Index": 67,
+  "Visualization": {
+    "Mesh Filename Left": "roxy/model/tire.obj",
+    "Mesh Filename Right": "roxy/model/tire.obj"
+  }
+}

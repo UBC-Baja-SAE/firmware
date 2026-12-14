@@ -1,0 +1,25 @@
+{
+  "Name": "Generic chassis",
+  "Type": "Chassis",
+  "Template": "RigidChassis",
+
+  "Components":
+  [
+   {
+     "Centroidal Frame":    {
+                              "Location":    [-1.1, 0, 0.2],
+                              "Orientation": [1, 0, 0, 0]
+                            },
+     "Mass":                250,
+     "Moments of Inertia":  [130, 350, 430],
+     "Products of Inertia": [0, 0, 0],
+     "Void":                false
+   }
+  ],
+
+  "Driver Position":
+  {
+    "Location":     [0.086, 0, 0.724],
+    "Orientation":  [1, 0, 0, 0]
+  }
+}

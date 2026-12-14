@@ -1,0 +1,14 @@
+{
+  "Name": "22in Wheel",
+  "Type": "Wheel",
+  "Template": "Wheel",
+
+  "Mass": 2.5,
+  "Inertia": [0.015, 0.025, 0.015],
+
+  "Visualization": {
+    "Mesh Filename": "roxy/model/rim.obj",
+    "Radius": 0.127,
+    "Width": 0.152
+  }
+}

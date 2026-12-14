@@ -1,0 +1,9 @@
+{
+  "Name": "Kohler CH440",
+  "Type": "Engine",
+  "Template": "EngineSimple",
+
+  "Maximum Engine Torque": 60,
+  "Maximum Engine Power": 10400,
+  "Maximum Engine Speed": 377
+}

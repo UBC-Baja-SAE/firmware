@@ -1,0 +1,46 @@
+{
+  "Name": "Roxy",
+  "Type": "Vehicle",
+  "Template": "WheeledVehicle",
+
+  "Chassis": {
+    "Input File": "roxy/chassis/frame.json"
+  },
+
+  "Axles": [
+    {
+      "Suspension Input File": "roxy/suspension/front.json",
+      "Suspension Location": [ 0, 0, 0 ],
+      "Steering Index": 0,
+      "Left Wheel Input File": "roxy/misc/wheel.json",
+      "Right Wheel Input File": "roxy/misc/wheel.json",
+      "Left Brake Input File": "roxy/drivercontrols/brakes.json",
+      "Right Brake Input File": "roxy/drivercontrols/brakes.json"
+    },
+
+    {
+      "Suspension Input File": "roxy/suspension/rear.json",
+      "Suspension Location": [ 0, 0, 0 ],
+      "Left Wheel Input File": "roxy/misc/wheel.json",
+      "Right Wheel Input File": "roxy/misc/wheel.json",
+      "Left Brake Input File": "roxy/drivercontrols/brakes.json",
+      "Right Brake Input File": "roxy/drivercontrols/brakes.json"
+    }
+  ],
+
+  "Steering Subsystems": [
+    {
+      "Input File": "roxy/drivercontrols/steering.json",
+      "Location": [ -0.0011, 0, 0.0975 ],
+      "Orientation": [ 1, 0, 0, 0 ]
+    }
+  ],
+
+  "Wheelbase": 1.6316,
+  "Maximum Steering Angle (deg)": 30,
+
+  "Driveline": {
+    "Input File": "roxy/powertrain/driveline.json",
+    "Suspension Indexes": [ 1 ]
+  }
+}

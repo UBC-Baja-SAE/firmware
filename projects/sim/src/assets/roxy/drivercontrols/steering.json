@@ -1,0 +1,18 @@
+{
+  "Name": "Roxy rack and pinion",
+  "Type": "Steering",
+  "Template": "RackPinion",
+
+  "Steering Link": {
+    "Mass": 0.7,
+    "COM": 0,
+    "Inertia": [ 0.009, 0.001, 0.009 ],
+    "Radius": 0.02,
+    "Length": 0.3858
+  },
+
+  "Pinion": {
+    "Radius": 0.01907,
+    "Maximum Angle (deg)": -124
+  }
+}
