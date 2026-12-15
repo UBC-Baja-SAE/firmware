@@ -6,12 +6,9 @@
   "Components":
   [
    {
-     "Centroidal Frame":    {
-                              "Location":    [-1.1, 0, 0.2],
-                              "Orientation": [1, 0, 0, 0]
-                            },
-     "Mass":                250,
-     "Moments of Inertia":  [130, 350, 430],
+     "Centroidal Frame": { "Location": [-1.017, 0, -0.045], "Orientation": [1, 0, 0, 0] },
+     "Mass": 270,
+     "Moments of Inertia": [60, 115, 140],
      "Products of Inertia": [0, 0, 0],
      "Void":                false
    }

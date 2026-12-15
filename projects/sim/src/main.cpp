@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <chrono>
+#include <iostream>
 
 #include "chrono/assets/ChVisualShapeTriangleMesh.h"
 #include "chrono/geometry/ChTriangleMeshConnected.h"
@@ -13,7 +14,7 @@
 using namespace chrono;
 using namespace chrono::vehicle;
 
-constexpr double kStepSize = 1e-3;
+constexpr double kStepSize = 5e-4;
 constexpr double kMaxFrameTime = 0.1;
 
 class SimWindow : public ChWheeledVehicleVisualSystemVSG {
@@ -55,7 +56,7 @@ int main() {
     body->SetMesh(bodyMesh);
     body->SetMutable(false);
     body->SetDoubleFaced(true);
-    body->SetColor(ChColor(0.3f, 0.3f, 0.3f));  // red panels
+    body->SetColor(ChColor(0.3f, 0.3f, 0.3f));
     vehicle.GetVehicle().GetChassisBody()->AddVisualShape(body);
 
     auto vis = chrono_types::make_shared<SimWindow>();
@@ -78,6 +79,7 @@ int main() {
     using Clock = std::chrono::steady_clock;
     auto last = Clock::now();
     double lag = 0;
+    int tick = 0;
 
     while (vis->Run()) {
         const auto now = Clock::now();
@@ -97,6 +99,33 @@ int main() {
             vehicle.Advance(kStepSize);
             vis->Advance(kStepSize);
             lag -= kStepSize;
+
+            // Wheel centers in the chassis frame, 4x per second of sim time
+            if (++tick % 250 == 0) {
+                auto& v = vehicle.GetVehicle();
+                auto chassis = v.GetChassisBody();
+                std::cout << "t=" << time << " chassis z=" << chassis->GetPos().z()
+                          << " speed=" << v.GetSpeed() << "\n";
+                for (int axle = 0; axle < 2; axle++) {
+                    for (auto side : {VehicleSide::LEFT, VehicleSide::RIGHT}) {
+                        auto p = chassis->GetFrameRefToAbs().TransformPointParentToLocal(
+                            v.GetWheel(axle, side)->GetPos());
+                        std::cout << (axle == 0 ? "front " : "rear  ")
+                                  << (side == VehicleSide::LEFT ? "L" : "R")
+                                  << " x=" << p.x() << " y=" << p.y() << " z=" << p.z() << "\n";
+                    }
+                }
+                for (auto side : {VehicleSide::LEFT, VehicleSide::RIGHT}) {
+                    auto wheel = v.GetWheel(0, side);
+                    ChVector3d axis = chassis->GetRot().RotateBack(wheel->GetState().rot.Rotate(ChVector3d(0, 1, 0)));
+                    double toe_out_deg = (side == VehicleSide::LEFT ? std::atan2(-axis.x(), axis.y())
+                                                                    : std::atan2(axis.x(), axis.y())) * CH_RAD_TO_DEG;
+                    auto p = chassis->GetFrameRefToAbs().TransformPointParentToLocal(wheel->GetPos());
+                    std::cout << "front " << (side == VehicleSide::LEFT ? "L" : "R")
+                              << " toe_out_deg=" << toe_out_deg << " wheel_z=" << p.z() << "\n";
+                }
+                std::cout << "---\n";
+            }
         }
 
         vis->BeginScene();

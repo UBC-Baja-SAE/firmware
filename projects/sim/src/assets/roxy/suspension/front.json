@@ -5,145 +5,72 @@
   "Camber Angle (deg)": 0,
   "Toe Angle (deg)": 0,
   "Spindle": {
-    "Mass": 1.0,
-    "COM": [
-      -0.1184,
-      0.6781,
-      -0.077
-    ],
-    "Inertia": [
-      0.0028,
-      0.005,
-      0.0028
-    ],
+    "Mass": 2.0,
+    "COM": [ -0.1184, 0.6781, -0.077 ],
+    "Inertia": [ 0.0056, 0.0100, 0.0056 ],
     "Radius": 0.1,
     "Width": 0.06
   },
   "Upright": {
-    "Mass": 2.0,
-    "COM": [
-      -0.1166,
-      0.6119,
-      -0.0648
-    ],
-    "Moments of Inertia": [
-      0.017028,
-      0.019887,
-      0.00449
-    ],
-    "Products of Inertia": [
-      0,
-      0,
-      0
-    ],
+    "Mass": 3.0,
+    "COM": [ -0.1166, 0.6119, -0.0648 ],
+    "Moments of Inertia": [ 0.01105, 0.01153, 0.00453 ],
+    "Products of Inertia": [ 0, 0, 0 ],
     "Radius": 0.04
   },
   "Upper Control Arm": {
-    "Mass": 1.0,
-    "COM": [
-      -0.1198,
-      0.322,
-      0.1194
-    ],
-    "Moments of Inertia": [
-      0.005161,
-      0.005161,
-      0.010796
-    ],
-    "Products of Inertia": [
-      0,
-      0,
-      0
-    ],
+    "Mass": 1.1,
+    "COM": [ -0.1186, 0.3897, 0.0952 ],
+    "Moments of Inertia": [ 0.01726, 0.01415, 0.02743 ],
+    "Products of Inertia": [ 0.00132, -0.00075, 0.0055 ],
     "Radius": 0.02,
-    "Location Chassis Front": [
-      0.0657,
-      0.1758,
-      0.176
-    ],
-    "Location Chassis Back": [
-      -0.2983,
-      0.1967,
-      0.1603
-    ],
-    "Location Upright": [
-      -0.1269,
-      0.5935,
-      0.022
-    ]
+    "Location Chassis Front": [ 0.0657, 0.1758, 0.176 ],
+    "Location Chassis Back": [ -0.2983, 0.1967, 0.1603 ],
+    "Location Upright": [ -0.1269, 0.5935, 0.022 ]
   },
   "Lower Control Arm": {
-    "Mass": 1.5,
-    "COM": [
-      -0.1173,
-      0.3235,
-      -0.0327
-    ],
-    "Moments of Inertia": [
-      0.025037,
-      0.025037,
-      0.055944
-    ],
-    "Products of Inertia": [
-      0,
-      0,
-      0
-    ],
+    "Mass": 1.6,
+    "COM": [ -0.1121, 0.3998, -0.0623 ],
+    "Moments of Inertia": [ 0.03291, 0.01422, 0.03857 ],
+    "Products of Inertia": [ 0.00091, -0.00023, 0.01107 ],
     "Radius": 0.03,
-    "Location Chassis Front": [
-      0.0137,
-      0.1475,
-      0.0338
-    ],
-    "Location Chassis Back": [
-      -0.2593,
-      0.1925,
-      0.0198
-    ],
-    "Location Upright": [
-      -0.1062,
-      0.6304,
-      -0.1516
-    ]
+    "Location Chassis Front": [ 0.0137, 0.1475, 0.0338 ],
+    "Location Chassis Back": [ -0.2593, 0.1925, 0.0198 ],
+    "Location Upright": [ -0.1062, 0.6304, -0.1516 ]
   },
   "Tierod": {
-    "Location Chassis": [
-      0.0012,
-      0.1929,
-      0.0975
-    ],
-    "Location Upright": [
-      -0.0437,
-      0.6289,
-      0.0624
-    ]
+    "Location Chassis": [ 0.0012, 0.1929, 0.0975 ],
+    "Location Upright": [ -0.0437, 0.6289, -0.0624 ]
   },
   "Spring": {
-    "Location Chassis": [
-      -0.3351,
-      0.2342,
-      0.4074
-    ],
-    "Location Arm": [
-      -0.1795,
-      0.4578,
-      -0.0431
-    ],
-    "Spring Coefficient": 46000.0,
-    "Free Length": 0.555
+    "Location Chassis": [ -0.3351, 0.2342, 0.4074 ],
+    "Location Arm": [ -0.1795, 0.4578, -0.0431 ],
+    "Free Length": 0.611,
+    "Spring Curve Data": [
+      [ -0.300, -29312 ],
+      [ -0.220, -13312 ],
+      [ -0.190, -7312 ],
+      [ -0.165, -2312 ],
+      [ -0.100, -1401 ],
+      [ -0.050, -700 ],
+      [ 0.000, 0 ],
+      [ 0.005, 70 ],
+      [ 0.020, 2320 ],
+      [ 0.040, 5320 ],
+      [ 0.100, 14320 ]
+    ]
   },
+
   "Shock": {
-    "Location Chassis": [
-      -0.3351,
-      0.2342,
-      0.4074
-    ],
-    "Location Arm": [
-      -0.1795,
-      0.4578,
-      -0.0431
-    ],
-    "Damping Coefficient": 2600.0
+    "Location Chassis": [ -0.3351, 0.2342, 0.4074 ],
+    "Location Arm": [ -0.1795, 0.4578, -0.0431 ],
+    "Damping Curve Data": [
+      [ -2.0, -3700 ],
+      [ -1.0, -1850 ],
+      [ 0.0, 0 ],
+      [ 1.0, 2775 ],
+      [ 2.0, 5550 ]
+    ]
   },
   "Axle": {
     "Inertia": 0.4

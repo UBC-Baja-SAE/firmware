@@ -8,6 +8,7 @@
 #include "chrono_vehicle/ChPowertrainAssembly.h"
 #include "chrono_vehicle/utils/ChUtilsJSON.h"
 
+
 using namespace chrono;
 using namespace chrono::vehicle;
 namespace fs = std::filesystem;
