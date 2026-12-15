@@ -1,6 +1,6 @@
 #include <algorithm>
 #include <chrono>
-#include <iostream>
+#include <cmath>
 
 #include "chrono/assets/ChVisualShapeTriangleMesh.h"
 #include "chrono/geometry/ChTriangleMeshConnected.h"
@@ -10,6 +10,7 @@
 #include "core/scene.h"
 #include "core/vehicle.h"
 #include "peripherals/keyboard.h"
+#include "peripherals/reset.h"
 
 using namespace chrono;
 using namespace chrono::vehicle;
@@ -28,6 +29,9 @@ int main() {
 
     Vehicle vehicle;
     InitVehicle(vehicle, kStepSize);
+    auto sys = vehicle.GetSystem();
+    sys->SetSolverType(ChSolver::Type::BARZILAIBORWEIN);  // or PSOR
+    sys->GetSolver()->AsIterative()->SetMaxIterations(150);
 
     RigidTerrain terrain(vehicle.GetSystem());
     InitScene(terrain);
@@ -76,12 +80,32 @@ int main() {
     auto keyboard = KeyboardDriver::create();
     vis->Listen(keyboard);
 
+    SystemSnapshot spawn;
+    spawn.Capture(*vehicle.GetSystem());
+
     using Clock = std::chrono::steady_clock;
     auto last = Clock::now();
     double lag = 0;
-    int tick = 0;
+
+    auto toeOut = [&](VehicleSide side) {
+        auto& v = vehicle.GetVehicle();
+        ChVector3d axis = v.GetChassisBody()->GetRot().RotateBack(
+            v.GetWheel(0, side)->GetState().rot.Rotate(ChVector3d(0, 1, 0)));
+        return (side == VehicleSide::LEFT ? std::atan2(-axis.x(), axis.y())
+                                          : std::atan2(axis.x(), axis.y())) * CH_RAD_TO_DEG;
+    };
 
     while (vis->Run()) {
+        // Manual reset (R), or automatic reset if a front linkage has collapsed
+        const bool folded =
+            std::abs(toeOut(VehicleSide::LEFT)) > 60 || std::abs(toeOut(VehicleSide::RIGHT)) > 60;
+        // if (keyboard->ConsumeReset() || folded) {
+        //     spawn.Restore(*vehicle.GetSystem());
+        //     keyboard->Reset();
+        //     last = Clock::now();
+        //     lag = 0;
+        // }
+
         const auto now = Clock::now();
         lag += std::min(std::chrono::duration<double>(now - last).count(), kMaxFrameTime);
         last = now;
@@ -89,7 +113,9 @@ int main() {
         while (lag >= kStepSize) {
             const double time = vehicle.GetSystem()->GetChTime();
             keyboard->Advance(kStepSize);
-            const DriverInputs inputs = keyboard->GetInputs();
+            DriverInputs inputs = keyboard->GetInputs();
+            const double speed = std::abs(vehicle.GetVehicle().GetSpeed());
+            inputs.m_steering *= 1.0 / (1.0 + (speed / 8.0) * (speed / 8.0));
 
             terrain.Synchronize(time);
             vehicle.Synchronize(time, inputs, terrain);
@@ -99,33 +125,6 @@ int main() {
             vehicle.Advance(kStepSize);
             vis->Advance(kStepSize);
             lag -= kStepSize;
-
-            // Wheel centers in the chassis frame, 4x per second of sim time
-            if (++tick % 250 == 0) {
-                auto& v = vehicle.GetVehicle();
-                auto chassis = v.GetChassisBody();
-                std::cout << "t=" << time << " chassis z=" << chassis->GetPos().z()
-                          << " speed=" << v.GetSpeed() << "\n";
-                for (int axle = 0; axle < 2; axle++) {
-                    for (auto side : {VehicleSide::LEFT, VehicleSide::RIGHT}) {
-                        auto p = chassis->GetFrameRefToAbs().TransformPointParentToLocal(
-                            v.GetWheel(axle, side)->GetPos());
-                        std::cout << (axle == 0 ? "front " : "rear  ")
-                                  << (side == VehicleSide::LEFT ? "L" : "R")
-                                  << " x=" << p.x() << " y=" << p.y() << " z=" << p.z() << "\n";
-                    }
-                }
-                for (auto side : {VehicleSide::LEFT, VehicleSide::RIGHT}) {
-                    auto wheel = v.GetWheel(0, side);
-                    ChVector3d axis = chassis->GetRot().RotateBack(wheel->GetState().rot.Rotate(ChVector3d(0, 1, 0)));
-                    double toe_out_deg = (side == VehicleSide::LEFT ? std::atan2(-axis.x(), axis.y())
-                                                                    : std::atan2(axis.x(), axis.y())) * CH_RAD_TO_DEG;
-                    auto p = chassis->GetFrameRefToAbs().TransformPointParentToLocal(wheel->GetPos());
-                    std::cout << "front " << (side == VehicleSide::LEFT ? "L" : "R")
-                              << " toe_out_deg=" << toe_out_deg << " wheel_z=" << p.z() << "\n";
-                }
-                std::cout << "---\n";
-            }
         }
 
         vis->BeginScene();
