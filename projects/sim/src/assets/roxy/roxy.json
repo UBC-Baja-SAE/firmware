@@ -41,6 +41,6 @@
 
   "Driveline": {
     "Input File": "roxy/powertrain/driveline.json",
-    "Suspension Indexes": [ 1 ]
+    "Suspension Indexes": [ 0, 1 ]
   }
 }

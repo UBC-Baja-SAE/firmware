@@ -4,9 +4,9 @@
   "Template": "RackPinion",
 
   "Steering Link": {
-    "Mass": 0.7,
+    "Mass": 4.0,
     "COM": 0,
-    "Inertia": [ 0.009, 0.001, 0.009 ],
+    "Inertia": [ 0.05143, 0.00571, 0.05143 ],
     "Radius": 0.02,
     "Length": 0.3858
   },

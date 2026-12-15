@@ -68,9 +68,10 @@ int main() {
     vis->SetWindowSize(1280, 720);
     vis->SetChaseCamera(ChVector3d(0, 0, 1.75), 6.0, 0.5);
     vis->AttachVehicle(&vehicle.GetVehicle());
+    //vehicle.GetVehicle().GetChassisBody()->SetFixed(true);
 
     vis->EnableSkyTexture(SkyMode::DOME);
-    vis->SetCameraAngleDeg(50);
+    vis->SetCameraAngleDeg(75);
     vis->SetLightIntensity(1.0f);
     vis->SetLightDirection(1.5 * CH_PI_2, CH_PI_4);  // sun angle, height
     vis->EnableShadows();
@@ -115,7 +116,8 @@ int main() {
             keyboard->Advance(kStepSize);
             DriverInputs inputs = keyboard->GetInputs();
             const double speed = std::abs(vehicle.GetVehicle().GetSpeed());
-            inputs.m_steering *= 1.0 / (1.0 + (speed / 8.0) * (speed / 8.0));
+            //inputs.m_steering *= 1.0 / (1.0 + (speed / 8.0) * (speed / 8.0));
+            //inputs.m_steering = 0;
 
             terrain.Synchronize(time);
             vehicle.Synchronize(time, inputs, terrain);

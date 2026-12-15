@@ -4,14 +4,14 @@
   "Template": "AutomaticTransmissionSimpleMap",
 
   "Gear Box": {
-    "Reverse Gear Ratio": -0.357,
-    "Forward Gear Ratios": [ 0.357, 0.462, 0.598, 0.774, 1.0 ],
+    "Reverse Gear Ratio": -0.22,
+    "Forward Gear Ratios": [ 0.22, 0.34, 0.50, 0.72, 1.0 ],
     "Shift Points Map RPM": [
-      [ 1000, 3400 ],
-      [ 1800, 3400 ],
-      [ 1800, 3400 ],
-      [ 1800, 3400 ],
-      [ 1800, 3400 ]
+      [ 2200, 3600 ],
+      [ 2500, 3650 ],
+      [ 2700, 3700 ],
+      [ 2900, 3750 ],
+      [ 3000, 3800 ]
     ]
   }
 }

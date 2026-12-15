@@ -3,7 +3,7 @@
   "Type": "Engine",
   "Template": "EngineSimple",
 
-  "Maximum Engine Torque": 60,
-  "Maximum Engine Power": 10400,
-  "Maximum Engine Speed": 377
+  "Maximum Engine Torque": 30.8,
+  "Maximum Engine Power": 10440,
+  "Maximum Engine Speed": 398
 }

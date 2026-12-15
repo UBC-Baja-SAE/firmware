@@ -1,24 +1,27 @@
 {
-  "Name": "Generic 2WD Driveline",
+  "Name": "Baja 4WD Driveline",
   "Type": "Driveline",
-  "Template": "ShaftsDriveline2WD",
+  "Template": "ShaftsDriveline4WD",
 
-  "Shaft Direction":
-  {
+  "Shaft Direction": {
     "Motor Block": [1, 0, 0],
     "Axle": [0, 1, 0]
   },
 
-  "Shaft Inertia":
-  {
-    "Driveshaft": 0.5,
-    "Differential Box": 0.6
+  "Shaft Inertia": {
+    "Driveshaft": 0.015,
+    "Front Driveshaft": 0.015,
+    "Rear Driveshaft": 0.015,
+    "Central Differential Box": 0.025,
+    "Front Differential Box": 0.025,
+    "Rear Differential Box": 0.025
   },
 
-  "Gear Ratio":
-  {
-    "Conical Gear": 0.2
+  "Gear Ratio": {
+    "Front Conical Gear": 0.14,
+    "Rear Conical Gear": 0.14
   },
 
-  "Axle Differential Locking Limit":  100
+  "Axle Differential Locking Limit": 500,
+  "Central Differential Locking Limit": 10000
 }
