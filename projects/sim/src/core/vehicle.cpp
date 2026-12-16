@@ -13,7 +13,7 @@ using namespace chrono;
 using namespace chrono::vehicle;
 namespace fs = std::filesystem;
 
-constexpr double kSpawnHeight = 0.37;
+constexpr double kSpawnHeight = -1.37;
 
 constexpr const char* kVehicleJson      = "roxy.json";
 constexpr const char* kEngineJson       = "powertrain/engine.json";

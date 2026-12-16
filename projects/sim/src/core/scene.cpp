@@ -9,7 +9,7 @@ using namespace chrono::vehicle;
 
 constexpr float kGroundFriction = 0.9f;
 constexpr double kSweepSphereRadius = 0.005;  // smooths mesh edges for tire contact
-inline const std::string kTrackMesh = std::string(SIM_ASSETS_DIR) + "world/test_track.obj";
+inline const std::string kTrackMesh = std::string(SIM_ASSETS_DIR) + "dsdeserthills/track.obj";
 
 void InitScene(RigidTerrain& terrain) {
     auto material = chrono_types::make_shared<ChContactMaterialNSC>();

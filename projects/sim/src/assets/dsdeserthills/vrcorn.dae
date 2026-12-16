@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA version="1.5.0" xmlns="http://www.collada.org/2008/03/COLLADASchema">
+	<asset>
+		<contributor>
+			<authoring_tool>BrawlBox</authoring_tool>
+		</contributor>
+		<created>2020-04-04T00:01:10Z</created>
+		<modified>2020-04-04T00:01:10Z</modified>
+		<unit meter="0.01" name="centimeter" />
+		<up_axis>Y_UP</up_axis>
+	</asset>
+	<library_images>
+		<image id="dst_sky-image" name="dst_sky">
+			<init_from>
+				<ref>dst_sky.png</ref>
+			</init_from>
+		</image>
+	</library_images>
+	<library_materials>
+		<material id="a_vr">
+			<instance_effect url="#a_vr-fx" />
+		</material>
+	</library_materials>
+	<library_effects>
+		<effect id="a_vr-fx" name="a_vr">
+			<profile_COMMON>
+				<newparam sid="dst_sky-surface">
+					<surface type="2D">
+						<init_from>
+							<ref>dst_sky-image</ref>
+						</init_from>
+					</surface>
+				</newparam>
+				<newparam sid="dst_sky-sampler">
+					<sampler2D>
+						<source>dst_sky-surface</source>
+						<instance_image url="#dst_sky-image" />
+						<wrap_s>WRAP</wrap_s>
+						<wrap_t>WRAP</wrap_t>
+						<minfilter>LINEAR</minfilter>
+						<magfilter>LINEAR</magfilter>
+					</sampler2D>
+				</newparam>
+				<technique sid="COMMON">
+					<phong>
+						<diffuse>
+							<texture texture="dst_sky-sampler" texcoord="TEXCOORD0" />
+						</diffuse>
+					</phong>
+				</technique>
+			</profile_COMMON>
+		</effect>
+	</library_effects>
+	<library_geometries>
+		<geometry id="polygon0" name="polygon0">
+			<mesh>
+				<source id="polygon0_Positions">
+					<float_array id="polygon0_PosArr" count="219">-44019.19 -3114.033 83880.78 -22913.7 -3114.033 92143.4 -44007.66 10672.09 83860.77 -22907.22 10670.72 92121.56 -40635.7 53022.4 78002.42 -21045.52 53022.4 85671.8 3106.784 77372.08 2005.877 3106.76 53022.4 89862.83 27259.04 53022.4 85671.83 29121.23 10667.97 92122 46849.23 53022.4 78002.46 50221.64 10666.59 83861.55 68141.36 10704.47 69593.14 68157.93 -3114.034 69609.04 84241.56 -3114.034 49589.26 50232.73 -3114.034 -79869.03 29127.25 -3114.034 -88131.64 50217.46 6987.219 -79842.49 29118 6977.89 -88103.84 46849.24 49290.45 -73990.66 27259.07 49290.45 -81660.05 3106.79 49290.45 -85292.25 -21045.49 49290.45 -81660.05 -22907.7 6959.232 -88106.69 -40635.67 49290.45 -73990.67 -44006.86 6949.902 -79847.66 -61927.46 7913.088 -65579.61 -61944.36 -3114.034 -65597.26 -76631 -3114.034 -46415.68 -77728.82 10737.37 50137.02 -81426.19 53114.29 22922.36 -87941.5 10770.01 24534.74 -84378.13 53144.92 2005.878 -91120.78 10802.65 2005.878 -87941.28 9839.461 -20522.62 -87964.83 -3114.035 -20528.5 -76610.77 8876.274 -46403.92 84218.36 8902.665 -44445.27 87639.76 52181.3 -18910.59 94152.02 9860.389 -20521.19 90591.7 53144.92 2005.892 97331.91 10818.11 2005.893 94153.16 10780.23 24534.98 94178.4 -3114.034 24540.27 84220.66 10742.35 49578.66 -61944.39 -3114.034 69609.02 -61928.13 10704.73 69592.48 -72144.06 53083.66 46912.24 68157.94 -3114.034 -65597.26 68137.9 7944.942 -65575.34 78637.02 51217.68 -41224.08 -77748.61 -3114.034 50148.04 -87964.84 -3114.034 24540.25 -91145.09 -3114.035 2005.878 84241.58 -3114.034 -44459.88 94178.4 -3114.035 -20528.49 97358.68 -3114.035 2005.893 3106.76 -3114.033 96334.41 3107.006 10669.34 96312.8 3106.79 -3114.034 -91763.84 3105.149 6968.561 -91737.47 -57273.93 53053.03 64755.32 63487.48 50254.07 -60743.56 -81426.18 52181.3 -18910.61 -71026.44 51217.68 -43179.89 87639.76 53114.29 22922.38 78637.02 53083.66 46353.47 29127.23 -3114.033 92143.41 -22913.67 -3114.034 -88131.64 63487.46 53053.03 64755.35 -57273.9 50254.07 -60743.57 50232.71 -3114.033 83880.8 -44019.16 -3114.034 -79869.03</float_array>
+					<technique_common>
+						<accessor source="#polygon0_PosArr" count="73" stride="3">
+							<param name="X" type="float" />
+							<param name="Y" type="float" />
+							<param name="Z" type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_Colors0">
+					<float_array id="polygon0_ColorArr0" count="8">1 1 1 1 0 0 1 1</float_array>
+					<technique_common>
+						<accessor source="#polygon0_ColorArr0" count="2" stride="4">
+							<param name="R" type="float" />
+							<param name="G" type="float" />
+							<param name="B" type="float" />
+							<param name="A" type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_UVs0">
+					<float_array id="polygon0_UVArr0" count="78">-0.994873 0.0078125 -0.744873 0.0078125 -0.994873 0.01147461 -0.744873 0.01147461 -0.994873 0.9940186 -0.744873 0.9940186 -0.494873 0.9940186 -0.244873 0.9940186 -0.244873 0.01147461 0.005126953 0.9940186 0.005126953 0.01147461 0.255127 0.01147461 0.255127 0.0078125 0.505127 0.0078125 1.505127 0.01147461 1.255127 0.9940186 1.255127 0.01147461 1.005127 0.9940186 1.005127 0.01147461 0.755127 0.01147461 0.755127 0.0078125 0.505127 0.01147461 2.005127 0.0078125 2.005127 0.01147461 1.755127 0.0078125 1.755127 0.01147461 1.505127 0.9940186 1.505127 0.0078125 1.255127 0.0078125 1.005127 0.0078125 -0.494873 0.0078125 -0.494873 0.01147461 2.005127 0.9940186 1.755127 0.9940186 0.505127 0.9940186 0.755127 0.9940186 -0.244873 0.0078125 0.255127 0.9940186 0.005126953 0.0078125</float_array>
+					<technique_common>
+						<accessor source="#polygon0_UVArr0" count="39" stride="2">
+							<param name="S" type="float" />
+							<param name="T" type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<vertices id="polygon0_Vertices">
+					<input semantic="POSITION" source="#polygon0_Positions" />
+				</vertices>
+				<triangles material="a_vr" count="120">
+					<input semantic="VERTEX" source="#polygon0_Vertices" offset="0" />
+					<input semantic="COLOR" source="#polygon0_Colors0" set="0" offset="1" />
+					<input semantic="TEXCOORD" source="#polygon0_UVs0" set="0" offset="2" />
+					<p>2 0 2 1 0 1 0 0 0 3 0 3 1 0 1 2 0 2 4 0 4 3 0 3 2 0 2 5 0 5 3 0 3 4 0 4 6 1 6 5 0 5 4 0 4 7 0 6 5 0 5 6 1 6 8 0 7 7 0 6 6 1 6 9 0 8 7 0 6 8 0 7 10 0 9 9 0 8 8 0 7 11 0 10 9 0 8 10 0 9 12 0 11 11 0 10 10 0 9 13 0 12 11 0 10 12 0 11 14 0 13 13 0 12 12 0 11 17 0 2 16 0 1 15 0 0 18 0 3 16 0 1 17 0 2 19 0 4 18 0 3 17 0 2 20 0 5 18 0 3 19 0 4 6 1 6 20 0 5 19 0 4 21 0 6 20 0 5 6 1 6 22 0 7 21 0 6 6 1 6 23 0 8 21 0 6 22 0 7 24 0 9 23 0 8 22 0 7 25 0 10 23 0 8 24 0 9 26 0 11 25 0 10 24 0 9 27 0 12 25 0 10 26 0 11 28 0 13 27 0 12 26 0 11 31 0 16 30 0 15 29 0 14 32 0 17 30 0 15 31 0 16 33 0 18 32 0 17 31 0 16 34 0 19 32 0 17 33 0 18 35 0 20 34 0 19 33 0 18 36 0 21 34 0 19 35 0 20 28 0 13 36 0 21 35 0 20 26 0 11 36 0 21 28 0 13 39 0 16 38 0 15 37 0 14 40 0 17 38 0 15 39 0 16 41 0 18 40 0 17 39 0 16 42 0 19 40 0 17 41 0 18 43 0 20 42 0 19 41 0 18 44 0 21 42 0 19 43 0 20 14 0 13 44 0 21 43 0 20 12 0 11 44 0 21 14 0 13 45 0 24 2 0 23 0 0 22 46 0 25 2 0 23 45 0 24 29 0 14 46 0 25 45 0 24 47 0 26 46 0 25 29 0 14 30 0 15 47 0 26 29 0 14 6 1 26 47 0 26 30 0 15 32 0 17 6 1 26 30 0 15 48 0 24 17 0 23 15 0 22 49 0 25 17 0 23 48 0 24 37 0 14 49 0 25 48 0 24 50 0 26 49 0 25 37 0 14 38 0 15 50 0 26 37 0 14 6 1 26 50 0 26 38 0 15 40 0 17 6 1 26 38 0 15 51 0 27 29 0 14 45 0 24 31 0 16 29 0 14 51 0 27 52 0 28 31 0 16 51 0 27 33 0 18 31 0 16 52 0 28 53 0 29 33 0 18 52 0 28 35 0 20 33 0 18 53 0 29 54 0 27 37 0 14 48 0 24 39 0 16 37 0 14 54 0 27 55 0 28 39 0 16 54 0 27 41 0 18 39 0 16 55 0 28 56 0 29 41 0 18 55 0 28 43 0 20 41 0 18 56 0 29 3 0 3 57 0 30 1 0 1 58 0 31 57 0 30 3 0 3 5 0 5 58 0 31 3 0 3 7 0 6 58 0 31 5 0 5 18 0 3 59 0 30 16 0 1 60 0 31 59 0 30 18 0 3 20 0 5 60 0 31 18 0 3 21 0 6 60 0 31 20 0 5 46 0 25 4 0 32 2 0 23 61 0 33 4 0 32 46 0 25 47 0 26 61 0 33 46 0 25 6 1 26 61 0 33 47 0 26 49 0 25 19 0 32 17 0 23 62 0 33 19 0 32 49 0 25 50 0 26 62 0 33 49 0 25 6 1 26 62 0 33 50 0 26 63 0 35 6 1 34 32 0 17 64 0 34 6 1 34 63 0 35 34 0 19 64 0 34 63 0 35 36 0 21 64 0 34 34 0 19 65 0 35 6 1 34 40 0 17 66 0 34 6 1 34 65 0 35 42 0 19 66 0 34 65 0 35 44 0 21 66 0 34 42 0 19 58 0 31 67 0 36 57 0 30 9 0 8 67 0 36 58 0 31 7 0 6 9 0 8 58 0 31 68 0 36 23 0 8 25 0 10 60 0 31 23 0 8 68 0 36 59 0 30 60 0 31 68 0 36 69 0 37 6 1 34 66 0 34 10 0 9 6 1 34 69 0 37 12 0 11 10 0 9 69 0 37 70 0 37 6 1 34 64 0 34 24 0 9 6 1 34 70 0 37 26 0 11 24 0 9 70 0 37 71 0 38 11 0 10 13 0 12 67 0 36 11 0 10 71 0 38 72 0 38 25 0 10 27 0 12 68 0 36 25 0 10 72 0 38 44 0 21 69 0 37 66 0 34 12 0 11 69 0 37 44 0 21 36 0 21 70 0 37 64 0 34 26 0 11 70 0 37 36 0 21 10 0 9 8 0 7 6 1 6 24 0 9 22 0 7 6 1 6 67 0 36 9 0 8 11 0 10 23 0 8 60 0 31 21 0 6 4 0 32 61 0 33 6 1 26 19 0 32 62 0 33 6 1 26 34 0 19 63 0 35 32 0 17 42 0 19 65 0 35 40 0 17</p>
+				</triangles>
+			</mesh>
+		</geometry>
+	</library_geometries>
+	<library_controllers>
+		<controller id="polygon0_Controller">
+			<skin source="#polygon0">
+				<bind_shape_matrix>1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</bind_shape_matrix>
+				<source id="polygon0_Joints">
+					<Name_array id="polygon0_JointArr" count="1">old_desert_ds_v</Name_array>
+					<technique_common>
+						<accessor source="#polygon0_JointArr" count="1">
+							<param name="JOINT" type="Name" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_Matrices">
+					<float_array id="polygon0_MatArr" count="16">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</float_array>
+					<technique_common>
+						<accessor source="#polygon0_MatArr" count="1" stride="16">
+							<param type="float4x4" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_Weights">
+					<float_array id="polygon0_WeightArr" count="1">1</float_array>
+					<technique_common>
+						<accessor source="#polygon0_WeightArr" count="1">
+							<param type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<joints>
+					<input semantic="JOINT" source="#polygon0_Joints" />
+					<input semantic="INV_BIND_MATRIX" source="#polygon0_Matrices" />
+				</joints>
+				<vertex_weights count="73">
+					<input semantic="JOINT" offset="0" source="#polygon0_Joints" />
+					<input semantic="WEIGHT" offset="1" source="#polygon0_Weights" />
+					<vcount>1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</vcount>
+					<v>0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</v>
+				</vertex_weights>
+			</skin>
+		</controller>
+	</library_controllers>
+	<library_visual_scenes>
+		<visual_scene id="RootNode" name="RootNode">
+			<node id="old_desert_ds_v" name="old_desert_ds_v" sid="old_desert_ds_v" type="JOINT" />
+			<node id="polygon0" name="polygon0" type="NODE">
+				<instance_controller url="#polygon0_Controller">
+					<skeleton>#old_desert_ds_v</skeleton>
+					<bind_material>
+						<technique_common>
+							<instance_material symbol="a_vr" target="#a_vr">
+								<bind_vertex_input semantic="TEXCOORD0" input_semantic="TEXCOORD" input_set="0" />
+							</instance_material>
+						</technique_common>
+					</bind_material>
+				</instance_controller>
+			</node>
+		</visual_scene>
+	</library_visual_scenes>
+	<scene>
+		<instance_visual_scene url="#RootNode" />
+	</scene>
+</COLLADA>

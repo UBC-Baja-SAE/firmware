@@ -97,15 +97,13 @@ int main() {
     };
 
     while (vis->Run()) {
-        // Manual reset (R), or automatic reset if a front linkage has collapsed
-        const bool folded =
-            std::abs(toeOut(VehicleSide::LEFT)) > 60 || std::abs(toeOut(VehicleSide::RIGHT)) > 60;
-        // if (keyboard->ConsumeReset() || folded) {
-        //     spawn.Restore(*vehicle.GetSystem());
-        //     keyboard->Reset();
-        //     last = Clock::now();
-        //     lag = 0;
-        // }
+        // Manual reset (R)
+        if (keyboard->ConsumeReset()) {
+            spawn.Restore(*vehicle.GetSystem());
+            keyboard->Reset();
+            last = Clock::now();
+            lag = 0;
+        }
 
         const auto now = Clock::now();
         lag += std::min(std::chrono::duration<double>(now - last).count(), kMaxFrameTime);
