@@ -1,0 +1,138 @@
+# track.obj materials, textures taken from course_fix.dae
+
+newmtl shadow
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_shadow.png
+map_d dst_shadow.png
+
+newmtl c_siranami
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_lake_futi.png
+
+newmtl b_yashi
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_yasi.png
+
+newmtl b_set1
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_set1.png
+
+newmtl a_yaji
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_yajirusi.png
+
+newmtl a_wood
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_maruta.png
+
+newmtl a_water2
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd yo_wave_warp_mip.png
+
+newmtl a_water
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd yo_wave_tex.png
+
+newmtl a_sunamichi
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_sunamichi.png
+
+newmtl a_set
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd de_all_01.png
+
+newmtl a_sand
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_suna_fix.png
+
+newmtl a_mountain
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_gake.png
+
+newmtl a_kartlogo
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_mariokart.png
+
+newmtl a_kanban_set
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_kanban_set.png
+
+newmtl a_iwahada
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_iwahada.png
+
+newmtl a_blockkabe
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_blockkabe.png
+
+newmtl a_block
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd dst_block.png

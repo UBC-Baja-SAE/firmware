@@ -15,6 +15,7 @@
 #include "chrono_vehicle/utils/ChUtilsJSON.h"
 
 #include "chrono/solver/ChDirectSolverLS.h"
+#include "chrono_vehicle/ChVehicleDataPath.h"
 
 using namespace chrono;
 using namespace chrono::vehicle;
@@ -31,7 +32,7 @@ constexpr const char* kPanelMesh        = "model/panels.STL";
 
 static fs::path VehicleDir() {
     if (const char* env = std::getenv("VEHICLE_DIR")) return fs::path(env);
-    return fs::path(SIM_ASSETS_DIR) / "roxy";
+    return fs::path(GetVehicleDataPath()) / "roxy";
 }
 
 static std::string VehicleFile(const char* name) {

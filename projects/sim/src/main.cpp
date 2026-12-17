@@ -10,6 +10,7 @@
 #include "core/scene.h"
 #include "core/vehicle.h"
 #include "peripherals/keyboard.h"
+#include "core/paths.h"
 #include "core/reset.h"
 #include "peripherals/wheel.h"
 
@@ -26,8 +27,9 @@ class SimWindow : public ChWheeledVehicleVisualSystemVSG {
 };
 
 int main() {
-    SetChronoDataPath(SIM_CHRONO_DATA_DIR);
-    SetVehicleDataPath(SIM_ASSETS_DIR);
+    // Packaged: data/ next to sim.exe. Dev: the source/install paths baked in by CMake.
+    SetChronoDataPath(ResolveDataDir("chrono", SIM_CHRONO_DATA_DIR));
+    SetVehicleDataPath(ResolveDataDir("assets", SIM_ASSETS_DIR));
 
     Vehicle vehicle;
     InitVehicle(vehicle, kStepSize);

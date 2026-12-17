@@ -31,6 +31,7 @@ add_executable(sim
         src/main.cpp
         src/core/scene.cpp
         src/core/vehicle.cpp
+        src/core/paths.cpp
         src/peripherals/wheel.cpp
 )
 target_include_directories(sim PRIVATE src)
@@ -68,4 +69,87 @@ if(WIN32)
                 COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SIM_RUNTIME_DLLS} $<TARGET_FILE_DIR:sim>
                 COMMAND_EXPAND_LISTS)
     endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# Portable package: a zip that runs on another Windows PC with nothing installed
+# (needs only a GPU driver with Vulkan, which every current driver has).
+#   cmake --build build --config Release
+#   cd build && cpack -C Release            -> build/sim-<version>-win64.zip
+# To try the layout without zipping:
+#   cmake --install build --config Release --prefix dist
+# ---------------------------------------------------------------------------
+if(WIN32)
+    install(TARGETS sim RUNTIME DESTINATION .)
+
+    # Only the DLLs sim.exe really loads, found by walking its import tables
+    # (not every DLL in chrono-install/bin and vsg-build/bin).
+    set(SIM_DLL_DIRS
+            "$<TARGET_FILE_DIR:sim>"
+            "C:/Users/jordi/chrono-install/bin"
+            "${CMAKE_CURRENT_SOURCE_DIR}/vsg-build/bin")
+    install(CODE "set(SIM_EXE \"$<TARGET_FILE:sim>\")\nset(SIM_DLL_DIRS \"${SIM_DLL_DIRS}\")")
+    install(CODE [[
+        file(GET_RUNTIME_DEPENDENCIES
+                EXECUTABLES "${SIM_EXE}"
+                DIRECTORIES ${SIM_DLL_DIRS}
+                RESOLVED_DEPENDENCIES_VAR sim_deps
+                UNRESOLVED_DEPENDENCIES_VAR sim_missing
+                CONFLICTING_DEPENDENCIES_PREFIX sim_conflict
+                # API sets and the Vulkan loader come with Windows / the GPU driver
+                PRE_EXCLUDE_REGEXES "^[Aa][Pp][Ii]-[Mm][Ss]-" "^[Ee][Xx][Tt]-[Mm][Ss]-"
+                                    "^[Vv][Uu][Ll][Kk][Aa][Nn]-1\\.[Dd][Ll][Ll]$"
+                # Anything under C:\Windows is part of the OS
+                POST_EXCLUDE_REGEXES ".*[/\\][Ww][Ii][Nn][Dd][Oo][Ww][Ss][/\\].*")
+        foreach(name IN LISTS sim_conflict_FILENAMES)
+            list(GET sim_conflict_${name} 0 first)  # same DLL in several dirs: take the first
+            list(APPEND sim_deps "${first}")
+        endforeach()
+        if(sim_missing)
+            message(WARNING "sim: could not find these DLLs, the package may not start: ${sim_missing}")
+        endif()
+        file(INSTALL ${sim_deps} DESTINATION "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}")
+    ]])
+
+    # MSVC C++ runtime (+ OpenMP), so the other PC needs no VC++ redistributable
+    set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION .)
+    if(OpenMP_CXX_FOUND)
+        set(CMAKE_INSTALL_OPENMP_LIBRARIES ON)
+    endif()
+    include(InstallRequiredSystemLibraries)
+
+    # Chrono data: just the files the VSG visualizer opens, not the whole data folder
+    set(SIM_CHRONO_DATA_FILES
+            logo_chrono_alpha.png
+            textures/greenwhite.png
+            vsg/textures/vsg_skydome.jpg
+            vsg/textures/COM_symbol.png
+            vsg/fonts/OpenSans-Bold.vsgb
+            vsg/fonts/Ubuntu_Mono/UbuntuMono-Regular.ttf)
+    foreach(f IN LISTS SIM_CHRONO_DATA_FILES)
+        get_filename_component(d "${f}" DIRECTORY)
+        install(FILES "${CHRONO_DATA_DIR}/${f}" DESTINATION "data/chrono/${d}")
+    endforeach()
+    install(DIRECTORY "${CHRONO_DATA_DIR}/vsg/shaders" DESTINATION data/chrono/vsg)  # compiled at startup
+
+    # Our assets: the car, and the track OBJ + MTL + only the textures the MTL uses
+    set(SIM_ASSETS "${CMAKE_CURRENT_SOURCE_DIR}/src/assets")
+    install(DIRECTORY "${SIM_ASSETS}/roxy" DESTINATION data/assets)
+    file(STRINGS "${SIM_ASSETS}/dsdeserthills/track.mtl" track_maps REGEX "^map_")
+    set(track_files track.obj track.mtl)
+    foreach(line IN LISTS track_maps)
+        string(REGEX REPLACE "^map_[A-Za-z]+[ \t]+" "" tex "${line}")
+        string(STRIP "${tex}" tex)
+        list(APPEND track_files "${tex}")
+    endforeach()
+    list(REMOVE_DUPLICATES track_files)
+    list(TRANSFORM track_files PREPEND "${SIM_ASSETS}/dsdeserthills/")
+    install(FILES ${track_files} DESTINATION data/assets/dsdeserthills)
+
+    set(CPACK_GENERATOR ZIP)
+    set(CPACK_PACKAGE_NAME sim)
+    set(CPACK_PACKAGE_VERSION 0.1.0)
+    set(CPACK_PACKAGE_FILE_NAME "sim-${CPACK_PACKAGE_VERSION}-win64")
+    set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY ON)
+    include(CPack)
 endif()
