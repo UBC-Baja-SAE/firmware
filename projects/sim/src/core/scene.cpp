@@ -2,6 +2,7 @@
 
 #include <string>
 
+#include "chrono/assets/ChVisualShapeModelFile.h"
 #include "chrono/physics/ChContactMaterialSMC.h"
 
 using namespace chrono;
@@ -14,6 +15,10 @@ inline const std::string kTrackMesh = std::string(SIM_ASSETS_DIR) + "dsdeserthil
 void InitScene(RigidTerrain& terrain) {
     auto material = chrono_types::make_shared<ChContactMaterialSMC>();
     material->SetFriction(kGroundFriction);
-    auto patch = terrain.AddPatch(material, CSYSNORM, kTrackMesh, true, kSweepSphereRadius, true);  // visualization
+    // Collision only: RigidTerrain draws a mesh patch with a single material, so it can't show the track's textures.
+    auto patch = terrain.AddPatch(material, CSYSNORM, kTrackMesh, true, kSweepSphereRadius, false);
     terrain.Initialize();
+
+    // Visual: VSG loads the same OBJ with its track.mtl and per-material textures.
+    patch->GetGroundBody()->AddVisualShape(chrono_types::make_shared<ChVisualShapeModelFile>(kTrackMesh));
 }

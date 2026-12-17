@@ -50,12 +50,18 @@ static std::shared_ptr<ChTriangleMeshConnected> LoadMesh(const char* name) {
     return mesh;
 }
 
-static void AddVisual(std::shared_ptr<ChBody> body, std::shared_ptr<ChTriangleMeshConnected> mesh, float gray) {
+static void AddVisual(std::shared_ptr<ChBody> body, std::shared_ptr<ChTriangleMeshConnected> mesh, float gray,
+                      float metallic = 0.0f, float roughness = 0.5f) {
+    auto material = chrono_types::make_shared<ChVisualMaterial>();
+    material->SetDiffuseColor(ChColor(gray, gray, gray));
+    material->SetMetallic(metallic);
+    material->SetRoughness(roughness);
+
     auto shape = chrono_types::make_shared<ChVisualShapeTriangleMesh>();
     shape->SetMesh(mesh);
     shape->SetMutable(false);
     shape->SetDoubleFaced(true);
-    shape->SetColor(ChColor(gray, gray, gray));
+    shape->AddMaterial(material);
     body->AddVisualShape(shape);
 }
 
@@ -130,7 +136,7 @@ void Vehicle::Initialize(double step_size) {
 
     auto chassis = m_vehicle->GetChassisBody();
     auto frameMesh = LoadMesh(kFrameMesh);
-    AddVisual(chassis, frameMesh, 0.55f);
+    AddVisual(chassis, frameMesh, 0.55f, 0.8f, 0.4f);  // steel
     AddCollision(chassis, *frameMesh);
     AddVisual(chassis, LoadMesh(kPanelMesh), 0.3f);
 
