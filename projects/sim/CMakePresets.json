@@ -3,12 +3,13 @@
   "configurePresets": [
     {
       "name": "Release",
-      "generator": "Ninja",
       "binaryDir": "${sourceDir}/build",
+      "environment": {
+        "VULKAN_SDK": "C:/VulkanSDK/1.4.370.0"
+      },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_PREFIX_PATH": "$env{HOME}/chrono-install;$env{HOME}/Packages/vsg",
-        "OpenMP_ROOT": "/opt/homebrew/opt/libomp"
+        "CMAKE_PREFIX_PATH": "C:/Users/jordi/chrono-install;C:/Users/jordi/BajaFirmware/firmware/projects/sim/vsg-build;C:/VulkanSDK/1.4.370.0"
       }
     }
   ]
