@@ -3,10 +3,12 @@
   "configurePresets": [
     {
       "name": "Release",
+      "generator": "Ninja",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_PREFIX_PATH": "$env{HOME}/chrono-install;$env{HOME}/Packages/vsg"
+        "CMAKE_PREFIX_PATH": "$env{HOME}/chrono-install;$env{HOME}/Packages/vsg",
+        "OpenMP_ROOT": "/opt/homebrew/opt/libomp"
       }
     }
   ]

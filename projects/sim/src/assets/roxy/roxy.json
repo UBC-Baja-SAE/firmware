@@ -14,8 +14,8 @@
       "Steering Index": 0,
       "Left Wheel Input File": "roxy/misc/wheel.json",
       "Right Wheel Input File": "roxy/misc/wheel.json",
-      "Left Brake Input File": "roxy/drivercontrols/brakes.json",
-      "Right Brake Input File": "roxy/drivercontrols/brakes.json"
+      "Left Brake Input File": "roxy/drivercontrols/front.json",
+      "Right Brake Input File": "roxy/drivercontrols/front.json"
     },
 
     {
@@ -23,8 +23,8 @@
       "Suspension Location": [ 0, 0, 0 ],
       "Left Wheel Input File": "roxy/misc/wheel.json",
       "Right Wheel Input File": "roxy/misc/wheel.json",
-      "Left Brake Input File": "roxy/drivercontrols/brakes.json",
-      "Right Brake Input File": "roxy/drivercontrols/brakes.json"
+      "Left Brake Input File": "roxy/drivercontrols/rear.json",
+      "Right Brake Input File": "roxy/drivercontrols/rear.json"
     }
   ],
 

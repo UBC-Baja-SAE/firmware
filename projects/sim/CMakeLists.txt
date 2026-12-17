@@ -4,6 +4,10 @@ project(sim LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+find_package(OpenMP)
+find_package(SDL2 CONFIG REQUIRED)
+
+
 find_package(Chrono COMPONENTS Vehicle VSG CONFIG REQUIRED)
 
 add_executable(sim
@@ -12,8 +16,19 @@ add_executable(sim
         src/core/vehicle.cpp
 )
 target_include_directories(sim PRIVATE src)
-
+target_link_libraries(sim PRIVATE SDL2::SDL2)
 target_link_libraries(sim PRIVATE ${CHRONO_TARGETS})
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(sim PRIVATE OpenMP::OpenMP_CXX)
+endif()
+
+if(APPLE)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(HIDAPI REQUIRED IMPORTED_TARGET hidapi)
+    target_link_libraries(sim PRIVATE PkgConfig::HIDAPI)
+    target_compile_definitions(sim PRIVATE WHEEL_HID=1)
+endif()
+
 
 target_compile_definitions(sim PRIVATE
         SIM_CHRONO_DATA_DIR="${CHRONO_DATA_DIR}"

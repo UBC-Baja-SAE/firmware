@@ -109,7 +109,9 @@
       0.0092
     ],
     "Spring Coefficient": 55000,
-    "Free Length": 0.554
+    "Free Length": 0.554,
+    "Minimum Length": 0.394,
+    "Maximum Length": 0.597
   },
   "Shock": {
     "Location Chassis": [

@@ -1,9 +1,9 @@
 {
-  "Name": "Kohler CH440",
+  "Name": "Baja arcade",
   "Type": "Engine",
   "Template": "EngineSimple",
 
-  "Maximum Engine Torque": 30.8,
-  "Maximum Engine Power": 10440,
-  "Maximum Engine Speed": 398
+  "Maximum Engine Torque": 80.0,
+  "Maximum Engine Power": 60000.0,
+  "Maximum Engine Speed": 1200.0
 }

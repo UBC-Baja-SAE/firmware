@@ -20,8 +20,8 @@ public:
 
     const chrono::vehicle::DriverInputs& GetInputs() const { return m_inputs; }
     bool ConsumeReset() { const bool r = m_reset; m_reset = false; return r; }
+    bool ConsumeRight() { const bool r = m_right; m_right = false; return r; }
     void Reset() { m_inputs = {}; }
-
 
 private:
     void SetKey(vsg::KeySymbol key, bool down) {
@@ -29,8 +29,13 @@ private:
         if (key == vsg::KEY_s) m_s = down;
         if (key == vsg::KEY_a) m_a = down;
         if (key == vsg::KEY_d) m_d = down;
-        if (key == vsg::KEY_r) {if (down && !m_r) m_reset = true;  // ignore key-repeat
+        if (key == vsg::KEY_r) {
+            if (down && !m_r) m_reset = true;  // ignore key-repeat
             m_r = down;
+        }
+        if (key == vsg::KEY_f) {
+            if (down && !m_f) m_right = true;  // ignore key-repeat
+            m_f = down;
         }
     }
 
@@ -40,5 +45,6 @@ private:
 
     bool m_w = false, m_a = false, m_s = false, m_d = false;
     bool m_r = false, m_reset = false;
+    bool m_f = false, m_right = false;
     chrono::vehicle::DriverInputs m_inputs = {};
 };

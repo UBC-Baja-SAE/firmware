@@ -1,0 +1,7 @@
+{
+  "Name": "Generic Simple Rear Brakes",
+  "Type": "Brake",
+  "Template": "BrakeSimple",
+
+  "Maximum Torque":             400
+}
